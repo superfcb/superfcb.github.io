@@ -83,5 +83,15 @@
       "handle": "小破仁1234",
       "url": "https://search.bilibili.com/upuser?keyword=%E5%B0%8F%E7%A0%B4%E4%BB%811234"
     }
-  ]
+  ],
+  "aboutTitleLine1": "在郑大，",
+  "aboutTitleLine2": "把想法做成作品。",
+  "aboutTitleHighlight": "作品",
+  "workTitle": "最近在做的东西。",
+  "workHighlight": "东西",
+  "skillsTitle": "我能帮上忙的地方。",
+  "skillsHighlight": "地方",
+  "contactTitleLine1": "有想法？",
+  "contactTitleLine2": "那就聊聊。",
+  "contactTitleHighlight": "聊"
 }

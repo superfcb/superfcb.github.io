@@ -56,6 +56,16 @@ content:
           - name: value
             label: 内容
             type: string
+      - name: aboutTitleLine1
+        label: 关于我标题·第一行
+        type: string
+      - name: aboutTitleLine2
+        label: 关于我标题·第二行
+        type: string
+      - name: aboutTitleHighlight
+        label: 关于我标题高亮词
+        type: string
+        description: "从第二行中挑一个词显示成橙色；留空则不高亮。"
       - name: aboutLead
         label: 关于我·第一段
         type: text
@@ -73,9 +83,23 @@ content:
           - name: value
             label: 内容
             type: string
+      - name: workTitle
+        label: 作品区标题
+        type: string
+      - name: workHighlight
+        label: 作品区标题高亮词
+        type: string
+        description: "从标题中挑一个词显示成橙色；留空则不高亮。"
       - name: workIntro
         label: 作品区说明
         type: text
+      - name: skillsTitle
+        label: 能力区标题
+        type: string
+      - name: skillsHighlight
+        label: 能力区标题高亮词
+        type: string
+        description: "从标题中挑一个词显示成橙色；留空则不高亮。"
       - name: skillsIntro
         label: 能力区说明
         type: text
@@ -94,6 +118,16 @@ content:
             label: 标签
             type: string
             list: true
+      - name: contactTitleLine1
+        label: 联系区标题·第一行
+        type: string
+      - name: contactTitleLine2
+        label: 联系区标题·第二行
+        type: string
+      - name: contactTitleHighlight
+        label: 联系区标题高亮词
+        type: string
+        description: "从第二行中挑一个词做成黑底橙字；留空则不高亮。"
       - name: contactIntro
         label: 联系区说明
         type: text

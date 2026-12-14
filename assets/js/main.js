@@ -381,16 +381,9 @@
     });
   };
 
-  const renderHeroTagline = (tagline, highlight) => {
-    const container = document.querySelector('[data-render="hero-tagline"]');
-    if (!container || typeof tagline !== 'string') {
-      return;
-    }
-
-    const text = tagline.replace(/\r\n?/g, '\n');
+  const appendHighlighted = (container, text, highlight, accentClass, useLast) => {
     const mark = typeof highlight === 'string' ? highlight.trim() : '';
-    const index = mark ? text.indexOf(mark) : -1;
-    container.replaceChildren();
+    const index = mark ? (useLast ? text.lastIndexOf(mark) : text.indexOf(mark)) : -1;
 
     if (index === -1) {
       appendTextWithBreaks(container, text);
@@ -398,8 +391,43 @@
     }
 
     appendTextWithBreaks(container, text.slice(0, index));
-    container.append(makeElement('span', 'serif-accent', mark));
+    container.append(makeElement('span', accentClass, mark));
     appendTextWithBreaks(container, text.slice(index + mark.length));
+  };
+
+  const renderTitle = (selector, lines, highlight, options = {}) => {
+    const container = document.querySelector(selector);
+    if (!container) {
+      return;
+    }
+
+    const accentClass = options.accentClass || 'serif-accent';
+    const highlightLine = options.highlightLine || 0;
+    const useLast = Boolean(options.useLast);
+    container.replaceChildren();
+
+    lines.forEach((rawLine, index) => {
+      if (index > 0) {
+        container.append(document.createElement('br'));
+      }
+
+      const line = typeof rawLine === 'string' ? rawLine.replace(/\r\n?/g, '\n') : '';
+      if (index === highlightLine) {
+        appendHighlighted(container, line, highlight, accentClass, useLast);
+      } else {
+        appendTextWithBreaks(container, line);
+      }
+    });
+  };
+
+  const renderHeroTagline = (tagline, highlight) => {
+    const container = document.querySelector('[data-render="hero-tagline"]');
+    if (!container || typeof tagline !== 'string') {
+      return;
+    }
+
+    container.replaceChildren();
+    appendHighlighted(container, tagline.replace(/\r\n?/g, '\n'), highlight, 'serif-accent', false);
   };
 
   const renderHeroFacts = (items) => {
@@ -581,6 +609,32 @@
 
     if (typeof data.heroTagline === 'string') {
       renderHeroTagline(data.heroTagline, data.heroHighlight);
+    }
+
+    if (typeof data.aboutTitleLine1 === 'string' && typeof data.aboutTitleLine2 === 'string') {
+      renderTitle(
+        '[data-render="about-title"]',
+        [data.aboutTitleLine1, data.aboutTitleLine2],
+        data.aboutTitleHighlight,
+        { highlightLine: 1 }
+      );
+    }
+
+    if (typeof data.workTitle === 'string') {
+      renderTitle('[data-render="work-title"]', [data.workTitle], data.workHighlight);
+    }
+
+    if (typeof data.skillsTitle === 'string') {
+      renderTitle('[data-render="skills-title"]', [data.skillsTitle], data.skillsHighlight);
+    }
+
+    if (typeof data.contactTitleLine1 === 'string' && typeof data.contactTitleLine2 === 'string') {
+      renderTitle(
+        '[data-render="contact-title"]',
+        [data.contactTitleLine1, data.contactTitleLine2],
+        data.contactTitleHighlight,
+        { accentClass: 'contact-em', highlightLine: 1, useLast: true }
+      );
     }
 
     if (Array.isArray(data.heroFacts)) {
