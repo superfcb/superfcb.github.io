@@ -370,6 +370,38 @@
     }
   };
 
+  const appendTextWithBreaks = (container, text) => {
+    text.split(/\r?\n/).forEach((line, index) => {
+      if (index > 0) {
+        container.append(document.createElement('br'));
+      }
+      if (line) {
+        container.append(document.createTextNode(line));
+      }
+    });
+  };
+
+  const renderHeroTagline = (tagline, highlight) => {
+    const container = document.querySelector('[data-render="hero-tagline"]');
+    if (!container || typeof tagline !== 'string') {
+      return;
+    }
+
+    const text = tagline.replace(/\r\n?/g, '\n');
+    const mark = typeof highlight === 'string' ? highlight.trim() : '';
+    const index = mark ? text.indexOf(mark) : -1;
+    container.replaceChildren();
+
+    if (index === -1) {
+      appendTextWithBreaks(container, text);
+      return;
+    }
+
+    appendTextWithBreaks(container, text.slice(0, index));
+    container.append(makeElement('span', 'serif-accent', mark));
+    appendTextWithBreaks(container, text.slice(index + mark.length));
+  };
+
   const renderHeroFacts = (items) => {
     const container = document.querySelector('[data-render="hero-facts"]');
     if (!container) {
@@ -546,6 +578,10 @@
     }
 
     setSiteText(data);
+
+    if (typeof data.heroTagline === 'string') {
+      renderHeroTagline(data.heroTagline, data.heroHighlight);
+    }
 
     if (Array.isArray(data.heroFacts)) {
       renderHeroFacts(data.heroFacts);

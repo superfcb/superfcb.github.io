@@ -31,6 +31,14 @@ content:
       - name: heroLede
         label: 首屏简介
         type: text
+      - name: heroTagline
+        label: 首屏第二行标题
+        type: text
+        description: "显示在姓名下方的句子；可以换行。"
+      - name: heroHighlight
+        label: 首屏标题高亮词
+        type: string
+        description: "从上一行中挑一个词显示成橙色；留空则不高亮。"
       - name: portraitImage
         label: 头像图片
         type: image
