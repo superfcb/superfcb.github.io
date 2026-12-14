@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈慕恩 · 个人网站</title>
+  <meta name="description" content="陈慕恩的个人网站：郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4efe4">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- 在样式加载前确定深浅主题，避免页面闪一下 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('personal-site-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (error) {
+        theme = 'light';
+      }
+      root.dataset.theme = theme;
+
+      // 如果脚本没有正常启动，两秒后取消隐藏动效元素，保证内容始终可见
+      window.setTimeout(function () {
+        if (!root.classList.contains('site-ready')) {
+          root.classList.remove('js');
+        }
+      }, 2000);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="陈慕恩，回到首页">
+        <span class="brand-mark" aria-hidden="true">陈</span>
+        <span class="brand-name">陈慕恩</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+        <a href="#about">关于</a>
+        <a href="#work">作品</a>
+        <a href="#skills">能力</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" aria-pressed="false">
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M20.6 14.2A8.7 8.7 0 0 1 9.8 3.4a8.7 8.7 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="打开导航菜单">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏：姓名、个人介绍、头像 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            你好，很高兴认识你
+          </p>
+
+          <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 70ms">
+            我是<span class="name-underline">陈慕恩</span>，<br>
+            在做点<span class="serif-accent">有意思</span>的事。
+          </h1>
+
+          <p class="hero-lede reveal" style="--reveal-delay: 140ms">
+            郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。这里会慢慢放上我的项目、记录和正在做的事。
+          </p>
+
+          <div class="hero-actions reveal" style="--reveal-delay: 210ms">
+            <a class="btn btn-primary" href="#work">
+              看看我的作品
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M12 5v14m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">和我聊聊</a>
+          </div>
+
+          <dl class="hero-facts reveal" style="--reveal-delay: 280ms">
+            <div>
+              <dt>方向</dt>
+              <dd>计算机科学与技术</dd>
+            </div>
+            <div>
+              <dt>坐标</dt>
+              <dd>河南 · 郑州</dd>
+            </div>
+            <div>
+              <dt>年级</dt>
+              <dd>2023 级本科</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" style="--reveal-delay: 180ms">
+          <figure class="portrait-wrap">
+            <div class="portrait">
+              <img src="assets/images/portrait.jpg" width="708" height="885" alt="陈慕恩的头像照片。">
+            </div>
+
+            <div class="availability-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>
+                <strong>在读本科生</strong>
+                <small>UNDERGRADUATE</small>
+              </span>
+            </div>
+
+            <svg class="hero-spark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <g stroke="currentColor" stroke-width="9" stroke-linecap="round">
+                <path d="M50 9v82M9 50h82M21 21l58 58M79 21 21 79"/>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">编程 <em>Code</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">学习 <em>Learn</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">探索 <em>Explore</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">记录 <em>Write</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">创造 <em>Make</em></span>
+          <span class="ticker-star">✦</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item">编程 <em>Code</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">学习 <em>Learn</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">探索 <em>Explore</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">记录 <em>Write</em></span>
+          <span class="ticker-star">✦</span>
+          <span class="ticker-item">创造 <em>Make</em></span>
+          <span class="ticker-star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于我 -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-heading reveal">
+            <p class="section-kicker"><span class="num">01</span><span>关于我</span></p>
+            <h2 class="section-title" id="about-title">
+              在郑大，<br>
+              把想法做成<span class="serif-accent">作品</span>。
+            </h2>
+          </div>
+
+          <div class="about-copy reveal" style="--reveal-delay: 100ms">
+            <p class="lead">
+              我是陈慕恩，郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。
+            </p>
+            <p>
+              这个网站会用来记录我的学习、项目和一些想分享的东西。内容还在慢慢补充中，也欢迎通过邮件或 B 站找到我。
+            </p>
+          </div>
+        </div>
+
+        <div class="about-facts reveal">
+          <article class="fact-card">
+            <span class="fact-num">01</span>
+            <h3>学校</h3>
+            <p>郑州大学</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-num">02</span>
+            <h3>学院</h3>
+            <p>计算机与人工智能学院</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-num">03</span>
+            <h3>专业与年级</h3>
+            <p>计算机科学与技术 · 2023 级本科</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品合集：每个 article 是一张作品卡片 -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker"><span class="num">02</span><span>作品</span></p>
+            <h2 class="section-title" id="work-title">
+              最近在做的<span class="serif-accent">东西</span>。
+            </h2>
+          </div>
+          <p class="section-intro">
+            作品还在整理中。下面先保留几张占位卡片，之后会替换成我真正做过的项目、文章和小实验。
+          </p>
+        </div>
+
+        <div class="work-toolbar reveal" style="--reveal-delay: 80ms">
+          <div class="filter-group" role="group" aria-label="按类型筛选作品">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-btn" type="button" data-filter="project" aria-pressed="false">项目</button>
+            <button class="filter-btn" type="button" data-filter="article" aria-pressed="false">文章</button>
+            <button class="filter-btn" type="button" data-filter="experiment" aria-pressed="false">实验</button>
+          </div>
+          <p class="work-status" data-work-status role="status" aria-live="polite">显示 4 个作品</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card" data-category="project">
+            <div class="project-cover">
+              <img src="assets/images/project-01.svg" width="800" height="500" alt="项目一封面：珊瑚色背景上的几何图形与编号 01。">
+              <span class="project-badge">项目</span>
+            </div>
+            <div class="project-body">
+              <div class="project-topline">
+                <span class="project-index">01</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">项目名称一</h3>
+              <p class="project-desc">
+                用一两句话说明：它是什么、解决了什么问题，以及你具体做了什么。
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list" aria-label="项目标签">
+                  <li>设计</li>
+                  <li>开发</li>
+                </ul>
+                <span class="project-link is-pending">链接待补充</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="article">
+            <div class="project-cover">
+              <img src="assets/images/project-02.svg" width="800" height="500" alt="文章封面：芥末黄色背景上的引号与文字线条。">
+              <span class="project-badge">文章</span>
+            </div>
+            <div class="project-body">
+              <div class="project-topline">
+                <span class="project-index">02</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">文章标题二</h3>
+              <p class="project-desc">
+                放一篇你满意的文章，或者用这张卡片链接到你的公众号、专栏和笔记。
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list" aria-label="项目标签">
+                  <li>写作</li>
+                  <li>思考</li>
+                </ul>
+                <span class="project-link is-pending">链接待补充</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="experiment">
+            <div class="project-cover">
+              <img src="assets/images/project-03.svg" width="800" height="500" alt="实验封面：灰绿色背景上的圆形与星芒图形。">
+              <span class="project-badge">实验</span>
+            </div>
+            <div class="project-body">
+              <div class="project-topline">
+                <span class="project-index">03</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">实验名称三</h3>
+              <p class="project-desc">
+                适合放 Side Project、小工具或视觉实验，也适合展示那些还没定型但很好玩的想法。
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list" aria-label="项目标签">
+                  <li>实验</li>
+                  <li>前端</li>
+                </ul>
+                <span class="project-link is-pending">链接待补充</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="project">
+            <div class="project-cover">
+              <img src="assets/images/project-04.svg" width="800" height="500" alt="项目四封面：雾蓝色背景上的同心圆弧与编号 04。">
+              <span class="project-badge">项目</span>
+            </div>
+            <div class="project-body">
+              <div class="project-topline">
+                <span class="project-index">04</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">项目名称四</h3>
+              <p class="project-desc">
+                这是第四个展示位，可以换成你最想让人点开的作品，记得补上真实链接。
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list" aria-label="项目标签">
+                  <li>产品</li>
+                  <li>视觉</li>
+                </ul>
+                <span class="project-link is-pending">链接待补充</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 能力介绍 -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker"><span class="num">03</span><span>能力</span></p>
+            <h2 class="section-title" id="skills-title">
+              我能帮上忙的<span class="serif-accent">地方</span>。
+            </h2>
+          </div>
+          <p class="section-intro">
+            技能区还在补充。下面先放三张示例卡片，之后会换成我真实在学、在用的技术栈和方向。
+          </p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card reveal">
+            <div class="skill-topline">
+              <span class="skill-num">01</span>
+              <span class="skill-mark" aria-hidden="true">✳</span>
+            </div>
+            <h3>设计与体验</h3>
+            <p>把模糊的想法梳理成清晰的结构，再把结构变成好看、好用的界面。</p>
+            <ul class="tag-list" aria-label="设计与体验相关技能">
+              <li>界面设计</li>
+              <li>视觉表达</li>
+              <li>原型</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--reveal-delay: 90ms">
+            <div class="skill-topline">
+              <span class="skill-num">02</span>
+              <span class="skill-mark" aria-hidden="true">✳</span>
+            </div>
+            <h3>开发与实现</h3>
+            <p>把设计稿变成真正能用的网页，同时在意速度、细节和后续的可维护性。</p>
+            <ul class="tag-list" aria-label="开发与实现相关技能">
+              <li>HTML &amp; CSS</li>
+              <li>JavaScript</li>
+              <li>响应式</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--reveal-delay: 180ms">
+            <div class="skill-topline">
+              <span class="skill-num">03</span>
+              <span class="skill-mark" aria-hidden="true">✳</span>
+            </div>
+            <h3>内容与表达</h3>
+            <p>把复杂的事情讲明白，无论是一段文案、一次分享，还是一篇文章。</p>
+            <ul class="tag-list" aria-label="内容与表达相关技能">
+              <li>写作</li>
+              <li>演示</li>
+              <li>内容策划</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系：B 站目前是账号搜索链接，拿到空间主页地址后可以直接替换 -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <svg class="contact-star" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round">
+          <path d="M100 18v164M18 100h164M42 42l116 116M158 42 42 158"/>
+        </g>
+      </svg>
+
+      <div class="container contact-grid">
+        <div class="contact-lead reveal">
+          <p class="section-kicker"><span class="num">04</span><span>联系</span></p>
+          <h2 class="contact-title" id="contact-title">
+            有想法？<br>
+            那就聊<span class="contact-em">聊</span>。
+          </h2>
+        </div>
+
+        <div class="contact-copy reveal" style="--reveal-delay: 100ms">
+          <p>如果有什么想交流的，欢迎写信给我，也可以到 B 站找我。</p>
+
+          <a class="contact-email" href="mailto:2786478965@qq.com">
+            <span>2786478965@qq.com</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <p class="social-label">也可以在这些地方找到我</p>
+          <ul class="social-list" aria-label="社交链接">
+            <li>
+              <a href="https://github.com/superfcb" target="_blank" rel="noopener noreferrer" title="GitHub：superfcb">
+                GitHub <span class="social-handle">superfcb</span> <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://search.bilibili.com/upuser?keyword=%E5%B0%8F%E7%A0%B4%E4%BB%811234" target="_blank" rel="noopener noreferrer" title="在 B 站搜索小破仁1234">
+                B 站 <span class="social-handle">小破仁1234</span> <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="陈慕恩，回到首页">
+          <span class="brand-mark" aria-hidden="true">陈</span>
+          <span class="brand-name">陈慕恩</span>
+        </a>
+        <a class="back-to-top" href="#top">
+          回到顶部
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> 陈慕恩。保留所有权利。</p>
+        <p>用 HTML、CSS 和 JavaScript 手工制作</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
