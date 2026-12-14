@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <title>项目一封面：珊瑚色几何海报</title>
+  <rect width="800" height="500" fill="#FF6438"/>
+
+  <g fill="none" stroke="#171512" stroke-opacity="0.18" stroke-width="1">
+    <path d="M0 125H800M0 250H800M0 375H800M200 0V500M400 0V500M600 0V500"/>
+  </g>
+
+  <circle cx="610" cy="245" r="195" fill="#F4EFE4"/>
+  <circle cx="610" cy="245" r="195" fill="none" stroke="#171512" stroke-width="3"/>
+  <circle cx="610" cy="245" r="120" fill="#171512"/>
+  <path d="M610 54V436M420 245H800" stroke="#F4EFE4" stroke-opacity="0.85" stroke-width="2"/>
+
+  <text x="42" y="430" font-family="Georgia, 'Times New Roman', serif" font-size="250" font-weight="700" letter-spacing="-10" fill="#171512">01</text>
+
+  <g transform="translate(724 430)" fill="none" stroke="#171512" stroke-width="6" stroke-linecap="round">
+    <path d="M0 -23V23M-23 0H23M-16.3 -16.3L16.3 16.3M-16.3 16.3L16.3 -16.3"/>
+  </g>
+</svg>
