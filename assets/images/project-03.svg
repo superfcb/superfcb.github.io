@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <title>实验封面：灰绿色星芒海报</title>
+  <rect width="800" height="500" fill="#B7C8AE"/>
+
+  <g fill="none" stroke="#171512" stroke-opacity="0.16" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+
+  <circle cx="572" cy="242" r="165" fill="#F4EFE4" stroke="#171512" stroke-width="3"/>
+  <circle cx="572" cy="242" r="112" fill="#171512"/>
+  <g transform="translate(572 242)" fill="none" stroke="#F4EFE4" stroke-width="16" stroke-linecap="round">
+    <path d="M0 -80V80M-80 0H80M-56.6 -56.6L56.6 56.6M-56.6 56.6L56.6 -56.6"/>
+  </g>
+
+  <circle cx="716" cy="402" r="34" fill="#FF6438" stroke="#171512" stroke-width="3"/>
+  <text x="38" y="432" font-family="Georgia, 'Times New Roman', serif" font-size="230" font-weight="700" letter-spacing="-8" fill="#171512">03</text>
+</svg>
