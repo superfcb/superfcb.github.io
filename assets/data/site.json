@@ -23,6 +23,9 @@
       "value": "2023 级本科"
     }
   ],
+  "aboutTitleLine1": "不断学习",
+  "aboutTitleLine2": "让想法变成现实。",
+  "aboutTitleHighlight": "现实",
   "aboutLead": "我是陈慕恩，郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。",
   "aboutText": "这个网站会用来记录我的学习、项目和一些想分享的东西。内容还在慢慢补充中，也欢迎通过邮件或 B 站找到我。",
   "aboutFacts": [
@@ -39,8 +42,12 @@
       "value": "计算机科学与技术 · 2023 级本科"
     }
   ],
-  "workIntro": "作品还在整理中。下面先保留几张占位卡片，之后会替换成我真正做过的项目、文章和小实验。",
-  "skillsIntro": "技能区还在补充。下面先放三张示例卡片，之后会换成我真实在学、在用的技术栈和方向。",
+  "workTitle": "完成的一些项目",
+  "workHighlight": "项目",
+  "workIntro": "持续更新中...",
+  "skillsTitle": "我的一些skills",
+  "skillsHighlight": "skills",
+  "skillsIntro": "",
   "skills": [
     {
       "title": "设计与体验",
@@ -70,6 +77,9 @@
       ]
     }
   ],
+  "contactTitleLine1": "有想法？",
+  "contactTitleLine2": "欢迎来联系我",
+  "contactTitleHighlight": "",
   "contactIntro": "如果有什么想交流的，欢迎写信给我，也可以到 B 站找我。",
   "email": "2786478965@qq.com",
   "socials": [
@@ -83,15 +93,5 @@
       "handle": "小破仁1234",
       "url": "https://search.bilibili.com/upuser?keyword=%E5%B0%8F%E7%A0%B4%E4%BB%811234"
     }
-  ],
-  "aboutTitleLine1": "在郑大，",
-  "aboutTitleLine2": "把想法做成作品。",
-  "aboutTitleHighlight": "作品",
-  "workTitle": "最近在做的东西。",
-  "workHighlight": "东西",
-  "skillsTitle": "我能帮上忙的地方。",
-  "skillsHighlight": "地方",
-  "contactTitleLine1": "有想法？",
-  "contactTitleLine2": "那就聊聊。",
-  "contactTitleHighlight": "聊"
+  ]
 }
