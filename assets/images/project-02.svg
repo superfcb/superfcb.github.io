@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <title>文章封面：芥末黄色引号海报</title>
+  <rect width="800" height="500" fill="#E7BE5D"/>
+
+  <g fill="none" stroke="#171512" stroke-opacity="0.15" stroke-width="1">
+    <path d="M0 125H800M0 250H800M0 375H800M200 0V500M400 0V500M600 0V500"/>
+  </g>
+
+  <circle cx="610" cy="245" r="160" fill="#F4EFE4" stroke="#171512" stroke-width="3"/>
+  <text x="530" y="350" font-family="Georgia, 'Times New Roman', serif" font-size="330" fill="#171512">&#8220;</text>
+
+  <rect x="56" y="144" width="265" height="18" fill="#171512"/>
+  <rect x="56" y="180" width="195" height="14" fill="#171512" opacity="0.65"/>
+  <rect x="56" y="211" width="235" height="14" fill="#171512" opacity="0.42"/>
+
+  <text x="40" y="448" font-family="Georgia, 'Times New Roman', serif" font-size="220" font-weight="700" letter-spacing="-8" fill="#171512">02</text>
+  <circle cx="336" cy="352" r="22" fill="#FF6438" stroke="#171512" stroke-width="3"/>
+</svg>
