@@ -5,7 +5,9 @@
   "statusPrimary": "在读本科生",
   "statusSecondary": "UNDERGRADUATE",
   "heroLede": "郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。这里会慢慢放上我的项目、记录和正在做的事。",
-  "portraitImage": "/assets/images/portrait.jpg",
+  "heroTagline": "欢迎来到我的个人网站",
+  "heroHighlight": "",
+  "portraitImage": "/assets/images/屏幕截图 2026-11-25 185052.jpg",
   "portraitAlt": "陈慕恩的头像照片。",
   "heroFacts": [
     {
@@ -81,7 +83,5 @@
       "handle": "小破仁1234",
       "url": "https://search.bilibili.com/upuser?keyword=%E5%B0%8F%E7%A0%B4%E4%BB%811234"
     }
-  ],
-  "heroTagline": "在做点有意思的事。",
-  "heroHighlight": "有意思"
+  ]
 }
