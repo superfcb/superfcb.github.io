@@ -45,8 +45,8 @@
   <header class="site-header" data-header>
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="陈慕恩，回到首页">
-        <span class="brand-mark" aria-hidden="true">陈</span>
-        <span class="brand-name">陈慕恩</span>
+        <span class="brand-mark" aria-hidden="true" data-site="brandMark">陈</span>
+        <span class="brand-name" data-site="name">陈慕恩</span>
       </a>
 
       <nav class="primary-nav" id="primary-nav" aria-label="主导航">
@@ -87,11 +87,11 @@
           </p>
 
           <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 70ms">
-            我是<span class="name-underline">陈慕恩</span>，<br>
+            我是<span class="name-underline" data-site="name">陈慕恩</span>，<br>
             在做点<span class="serif-accent">有意思</span>的事。
           </h1>
 
-          <p class="hero-lede reveal" style="--reveal-delay: 140ms">
+          <p class="hero-lede reveal" style="--reveal-delay: 140ms" data-site="heroLede">
             郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。这里会慢慢放上我的项目、记录和正在做的事。
           </p>
 
@@ -105,7 +105,7 @@
             <a class="btn btn-ghost" href="#contact">和我聊聊</a>
           </div>
 
-          <dl class="hero-facts reveal" style="--reveal-delay: 280ms">
+          <dl class="hero-facts reveal" style="--reveal-delay: 280ms" data-render="hero-facts">
             <div>
               <dt>方向</dt>
               <dd>计算机科学与技术</dd>
@@ -130,8 +130,8 @@
             <div class="availability-tag">
               <span class="status-dot" aria-hidden="true"></span>
               <span>
-                <strong>在读本科生</strong>
-                <small>UNDERGRADUATE</small>
+                <strong data-site="statusPrimary">在读本科生</strong>
+                <small data-site="statusSecondary">UNDERGRADUATE</small>
               </span>
             </div>
 
@@ -187,16 +187,16 @@
           </div>
 
           <div class="about-copy reveal" style="--reveal-delay: 100ms">
-            <p class="lead">
+            <p class="lead" data-site="aboutLead">
               我是陈慕恩，郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。
             </p>
-            <p>
+            <p data-site="aboutText">
               这个网站会用来记录我的学习、项目和一些想分享的东西。内容还在慢慢补充中，也欢迎通过邮件或 B 站找到我。
             </p>
           </div>
         </div>
 
-        <div class="about-facts reveal">
+        <div class="about-facts reveal" data-render="about-facts">
           <article class="fact-card">
             <span class="fact-num">01</span>
             <h3>学校</h3>
@@ -226,7 +226,7 @@
               最近在做的<span class="serif-accent">东西</span>。
             </h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-site="workIntro">
             作品还在整理中。下面先保留几张占位卡片，之后会替换成我真正做过的项目、文章和小实验。
           </p>
         </div>
@@ -351,12 +351,12 @@
               我能帮上忙的<span class="serif-accent">地方</span>。
             </h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-site="skillsIntro">
             技能区还在补充。下面先放三张示例卡片，之后会换成我真实在学、在用的技术栈和方向。
           </p>
         </div>
 
-        <div class="skill-grid">
+        <div class="skill-grid" data-render="skills">
           <article class="skill-card reveal">
             <div class="skill-topline">
               <span class="skill-num">01</span>
@@ -420,17 +420,17 @@
         </div>
 
         <div class="contact-copy reveal" style="--reveal-delay: 100ms">
-          <p>如果有什么想交流的，欢迎写信给我，也可以到 B 站找我。</p>
+          <p data-site="contactIntro">如果有什么想交流的，欢迎写信给我，也可以到 B 站找我。</p>
 
-          <a class="contact-email" href="mailto:2786478965@qq.com">
-            <span>2786478965@qq.com</span>
+          <a class="contact-email" href="mailto:2786478965@qq.com" data-contact-email>
+            <span data-site="email">2786478965@qq.com</span>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
               <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
 
           <p class="social-label">也可以在这些地方找到我</p>
-          <ul class="social-list" aria-label="社交链接">
+          <ul class="social-list" aria-label="社交链接" data-render="socials">
             <li>
               <a href="https://github.com/superfcb" target="_blank" rel="noopener noreferrer" title="GitHub：superfcb">
                 GitHub <span class="social-handle">superfcb</span> <span aria-hidden="true">↗</span>
@@ -451,8 +451,8 @@
     <div class="container">
       <div class="footer-top">
         <a class="brand" href="#top" aria-label="陈慕恩，回到首页">
-          <span class="brand-mark" aria-hidden="true">陈</span>
-          <span class="brand-name">陈慕恩</span>
+          <span class="brand-mark" aria-hidden="true" data-site="brandMark">陈</span>
+          <span class="brand-name" data-site="name">陈慕恩</span>
         </a>
         <a class="back-to-top" href="#top">
           回到顶部
@@ -460,7 +460,7 @@
         </a>
       </div>
       <div class="footer-bottom">
-        <p>© <span data-year>2026</span> 陈慕恩。保留所有权利。</p>
+        <p>© <span data-year>2026</span> <span data-site="name">陈慕恩</span>。保留所有权利。</p>
         <p>用 HTML、CSS 和 JavaScript 手工制作</p>
       </div>
     </div>

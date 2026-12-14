@@ -200,13 +200,13 @@
   /* ---------- 作品筛选 ---------- */
 
   const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
-  const projectCards = Array.from(document.querySelectorAll('.project-card'));
   const workStatus = document.querySelector('[data-work-status]');
+  const getProjectCards = () => Array.from(document.querySelectorAll('.project-card'));
 
   const applyFilter = (filter) => {
     let visibleCount = 0;
 
-    projectCards.forEach((card) => {
+    getProjectCards().forEach((card) => {
       const matches = filter === 'all' || card.dataset.category === filter;
       card.hidden = !matches;
 
@@ -263,6 +263,350 @@
   if (year) {
     year.textContent = String(new Date().getFullYear());
   }
+
+  /* ---------- 用 JSON 内容更新页面 ---------- */
+
+  const categoryLabels = {
+    project: '项目',
+    article: '文章',
+    experiment: '实验',
+  };
+
+  const linkLabels = {
+    project: '查看项目',
+    article: '阅读文章',
+    experiment: '查看实验',
+  };
+
+  const asText = (value) => (value === undefined || value === null ? '' : String(value));
+
+  const safeUrl = (value) => {
+    const raw = asText(value).trim();
+    if (!raw) {
+      return '';
+    }
+
+    try {
+      const url = new URL(raw, window.location.href);
+      return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? raw : '';
+    } catch (error) {
+      return '';
+    }
+  };
+
+  const makeElement = (tag, className, text) => {
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
+  };
+
+  const setSiteText = (data) => {
+    const name = asText(data.name).trim();
+    const values = {
+      name,
+      brandMark: name ? Array.from(name)[0] : undefined,
+      statusPrimary: data.statusPrimary,
+      statusSecondary: data.statusSecondary,
+      heroLede: data.heroLede,
+      aboutLead: data.aboutLead,
+      aboutText: data.aboutText,
+      workIntro: data.workIntro,
+      skillsIntro: data.skillsIntro,
+      contactIntro: data.contactIntro,
+      email: data.email,
+    };
+
+    document.querySelectorAll('[data-site]').forEach((element) => {
+      const value = values[element.dataset.site];
+      if (typeof value === 'string') {
+        element.textContent = value;
+      }
+    });
+
+    if (name) {
+      document.querySelectorAll('.brand').forEach((link) => {
+        link.setAttribute('aria-label', `${name}，回到首页`);
+      });
+    }
+
+    if (typeof data.siteTitle === 'string' && data.siteTitle.trim()) {
+      document.title = data.siteTitle.trim();
+    } else if (name) {
+      document.title = `${name} · 个人网站`;
+    }
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description && typeof data.metaDescription === 'string') {
+      description.setAttribute('content', data.metaDescription);
+    }
+
+    if (typeof data.email === 'string' && data.email.trim()) {
+      const emailLink = document.querySelector('[data-contact-email]');
+      if (emailLink) {
+        emailLink.setAttribute('href', `mailto:${data.email.trim()}`);
+      }
+    }
+
+    if (typeof data.portraitImage === 'string' && data.portraitImage.trim()) {
+      const portrait = document.querySelector('.portrait img');
+      if (portrait) {
+        portrait.setAttribute('src', data.portraitImage.trim());
+      }
+    }
+
+    if (typeof data.portraitAlt === 'string') {
+      const portrait = document.querySelector('.portrait img');
+      if (portrait) {
+        portrait.setAttribute('alt', data.portraitAlt);
+      }
+    }
+  };
+
+  const renderHeroFacts = (items) => {
+    const container = document.querySelector('[data-render="hero-facts"]');
+    if (!container) {
+      return;
+    }
+
+    const nodes = items.filter(Boolean).map((item) => {
+      const wrapper = document.createElement('div');
+      wrapper.append(
+        makeElement('dt', '', asText(item.label)),
+        makeElement('dd', '', asText(item.value))
+      );
+      return wrapper;
+    });
+
+    container.replaceChildren(...nodes);
+  };
+
+  const renderAboutFacts = (items) => {
+    const container = document.querySelector('[data-render="about-facts"]');
+    if (!container) {
+      return;
+    }
+
+    const nodes = items.filter(Boolean).map((item, index) => {
+      const card = makeElement('article', 'fact-card');
+      card.append(
+        makeElement('span', 'fact-num', String(index + 1).padStart(2, '0')),
+        makeElement('h3', '', asText(item.label)),
+        makeElement('p', '', asText(item.value))
+      );
+      return card;
+    });
+
+    container.replaceChildren(...nodes);
+  };
+
+  const renderSkills = (items) => {
+    const container = document.querySelector('[data-render="skills"]');
+    if (!container) {
+      return;
+    }
+
+    const nodes = items.filter(Boolean).map((item, index) => {
+      const card = makeElement('article', 'skill-card');
+      const topline = makeElement('div', 'skill-topline');
+      topline.append(
+        makeElement('span', 'skill-num', String(index + 1).padStart(2, '0')),
+        makeElement('span', 'skill-mark', '✳')
+      );
+      topline.lastElementChild.setAttribute('aria-hidden', 'true');
+
+      const tags = makeElement('ul', 'tag-list');
+      tags.setAttribute('aria-label', '相关技能');
+      (Array.isArray(item.tags) ? item.tags : []).filter(Boolean).forEach((tag) => {
+        tags.append(makeElement('li', '', asText(tag)));
+      });
+
+      card.append(
+        topline,
+        makeElement('h3', '', asText(item.title)),
+        makeElement('p', '', asText(item.description)),
+        tags
+      );
+      return card;
+    });
+
+    container.replaceChildren(...nodes);
+  };
+
+  const renderProjects = (items) => {
+    const container = document.querySelector('.project-grid');
+    if (!container) {
+      return;
+    }
+
+    const nodes = items.filter(Boolean).map((item, index) => {
+      const category = asText(item.category) || 'project';
+      const categoryLabel = categoryLabels[category] || '作品';
+      const title = asText(item.title);
+      const card = makeElement('article', 'project-card');
+      card.dataset.category = category;
+
+      const cover = makeElement('div', 'project-cover');
+      const coverSource = asText(item.cover).trim();
+      if (coverSource) {
+        const image = document.createElement('img');
+        image.setAttribute('src', coverSource);
+        image.setAttribute('alt', asText(item.coverAlt) || title);
+        cover.append(image);
+      }
+      cover.append(makeElement('span', 'project-badge', categoryLabel));
+
+      const body = makeElement('div', 'project-body');
+      const topline = makeElement('div', 'project-topline');
+      topline.append(
+        makeElement('span', 'project-index', String(index + 1).padStart(2, '0')),
+        makeElement('span', 'project-year', asText(item.year))
+      );
+
+      const footer = makeElement('div', 'project-footer');
+      const tags = makeElement('ul', 'tag-list');
+      tags.setAttribute('aria-label', '作品标签');
+      (Array.isArray(item.tags) ? item.tags : []).filter(Boolean).forEach((tag) => {
+        tags.append(makeElement('li', '', asText(tag)));
+      });
+      footer.append(tags);
+
+      const link = safeUrl(item.link);
+      if (link) {
+        const anchor = makeElement('a', 'project-link', `${linkLabels[category] || '查看作品'} ↗`);
+        anchor.setAttribute('href', link);
+        anchor.setAttribute('target', '_blank');
+        anchor.setAttribute('rel', 'noopener noreferrer');
+        footer.append(anchor);
+      } else {
+        footer.append(makeElement('span', 'project-link is-pending', '链接待补充'));
+      }
+
+      body.append(
+        topline,
+        makeElement('h3', 'project-title', title),
+        makeElement('p', 'project-desc', asText(item.description)),
+        footer
+      );
+      card.append(cover, body);
+      return card;
+    });
+
+    container.replaceChildren(...nodes);
+  };
+
+  const renderSocials = (items) => {
+    const container = document.querySelector('[data-render="socials"]');
+    if (!container) {
+      return;
+    }
+
+    const nodes = [];
+    items.filter(Boolean).forEach((item) => {
+      const url = safeUrl(item.url);
+      if (!url) {
+        return;
+      }
+
+      const anchor = document.createElement('a');
+      anchor.setAttribute('href', url);
+      anchor.setAttribute('target', '_blank');
+      anchor.setAttribute('rel', 'noopener noreferrer');
+
+      const label = asText(item.label).trim();
+      const handle = asText(item.handle).trim();
+      anchor.append(document.createTextNode(label + (label && handle ? ' ' : '')));
+
+      if (handle) {
+        anchor.append(makeElement('span', 'social-handle', handle), document.createTextNode(' '));
+      }
+
+      const arrow = makeElement('span', '', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      anchor.append(arrow);
+
+      const listItem = document.createElement('li');
+      listItem.append(anchor);
+      nodes.push(listItem);
+    });
+
+    container.replaceChildren(...nodes);
+  };
+
+  const applySiteData = (data) => {
+    if (!data || typeof data !== 'object') {
+      return;
+    }
+
+    setSiteText(data);
+
+    if (Array.isArray(data.heroFacts)) {
+      renderHeroFacts(data.heroFacts);
+    }
+
+    if (Array.isArray(data.aboutFacts)) {
+      renderAboutFacts(data.aboutFacts);
+    }
+
+    if (Array.isArray(data.skills)) {
+      renderSkills(data.skills);
+    }
+
+    if (Array.isArray(data.socials)) {
+      renderSocials(data.socials);
+    }
+  };
+
+  const loadJson = async (url) => {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`${url} 返回 HTTP ${response.status}`);
+    }
+    return response.json();
+  };
+
+  const loadContent = async () => {
+    const [siteResult, projectsResult] = await Promise.allSettled([
+      loadJson('assets/data/site.json'),
+      loadJson('assets/data/projects.json'),
+    ]);
+
+    if (siteResult.status === 'fulfilled') {
+      try {
+        applySiteData(siteResult.value);
+      } catch (error) {
+        console.warn('个人资料内容渲染失败，继续显示 HTML 中的默认内容。', error);
+      }
+    } else {
+      console.warn('个人资料 JSON 加载失败，继续显示 HTML 中的默认内容。', siteResult.reason);
+    }
+
+    if (projectsResult.status === 'fulfilled') {
+      const projects = projectsResult.value && Array.isArray(projectsResult.value.projects)
+        ? projectsResult.value.projects
+        : null;
+
+      if (projects) {
+        try {
+          renderProjects(projects);
+          applyFilter('all');
+        } catch (error) {
+          console.warn('作品 JSON 渲染失败，继续显示 HTML 中的默认内容。', error);
+        }
+      }
+    } else {
+      console.warn('作品 JSON 加载失败，继续显示 HTML 中的默认内容。', projectsResult.reason);
+    }
+  };
+
+  loadContent();
 
   root.classList.add('site-ready');
 })();

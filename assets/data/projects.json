@@ -1,0 +1,56 @@
+{
+  "projects": [
+    {
+      "title": "项目名称一",
+      "category": "project",
+      "year": "2026",
+      "description": "用一两句话说明：它是什么、解决了什么问题，以及你具体做了什么。",
+      "tags": [
+        "设计",
+        "开发"
+      ],
+      "cover": "/assets/images/project-01.svg",
+      "coverAlt": "项目一封面：珊瑚色背景上的几何图形与编号 01。",
+      "link": ""
+    },
+    {
+      "title": "文章标题二",
+      "category": "article",
+      "year": "2026",
+      "description": "放一篇你满意的文章，或者用这张卡片链接到你的公众号、专栏和笔记。",
+      "tags": [
+        "写作",
+        "思考"
+      ],
+      "cover": "/assets/images/project-02.svg",
+      "coverAlt": "文章封面：芥末黄色背景上的引号与文字线条。",
+      "link": ""
+    },
+    {
+      "title": "实验名称三",
+      "category": "experiment",
+      "year": "2026",
+      "description": "适合放 Side Project、小工具或视觉实验，也适合展示那些还没定型但很好玩的想法。",
+      "tags": [
+        "实验",
+        "前端"
+      ],
+      "cover": "/assets/images/project-03.svg",
+      "coverAlt": "实验封面：灰绿色背景上的圆形与星芒图形。",
+      "link": ""
+    },
+    {
+      "title": "项目名称四",
+      "category": "project",
+      "year": "2026",
+      "description": "这是第四个展示位，可以换成你最想让人点开的作品，记得补上真实链接。",
+      "tags": [
+        "产品",
+        "视觉"
+      ],
+      "cover": "/assets/images/project-04.svg",
+      "coverAlt": "项目四封面：雾蓝色背景上的同心圆弧与编号 04。",
+      "link": ""
+    }
+  ]
+}

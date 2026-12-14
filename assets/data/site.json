@@ -1,0 +1,85 @@
+{
+  "siteTitle": "陈慕恩 · 个人网站",
+  "metaDescription": "陈慕恩的个人网站：郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。",
+  "name": "陈慕恩",
+  "statusPrimary": "在读本科生",
+  "statusSecondary": "UNDERGRADUATE",
+  "heroLede": "郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。这里会慢慢放上我的项目、记录和正在做的事。",
+  "portraitImage": "/assets/images/portrait.jpg",
+  "portraitAlt": "陈慕恩的头像照片。",
+  "heroFacts": [
+    {
+      "label": "方向",
+      "value": "计算机科学与技术"
+    },
+    {
+      "label": "坐标",
+      "value": "河南 · 郑州"
+    },
+    {
+      "label": "年级",
+      "value": "2023 级本科"
+    }
+  ],
+  "aboutLead": "我是陈慕恩，郑州大学计算机与人工智能学院 2023 级计算机科学与技术专业本科生。",
+  "aboutText": "这个网站会用来记录我的学习、项目和一些想分享的东西。内容还在慢慢补充中，也欢迎通过邮件或 B 站找到我。",
+  "aboutFacts": [
+    {
+      "label": "学校",
+      "value": "郑州大学"
+    },
+    {
+      "label": "学院",
+      "value": "计算机与人工智能学院"
+    },
+    {
+      "label": "专业与年级",
+      "value": "计算机科学与技术 · 2023 级本科"
+    }
+  ],
+  "workIntro": "作品还在整理中。下面先保留几张占位卡片，之后会替换成我真正做过的项目、文章和小实验。",
+  "skillsIntro": "技能区还在补充。下面先放三张示例卡片，之后会换成我真实在学、在用的技术栈和方向。",
+  "skills": [
+    {
+      "title": "设计与体验",
+      "description": "把模糊的想法梳理成清晰的结构，再把结构变成好看、好用的界面。",
+      "tags": [
+        "界面设计",
+        "视觉表达",
+        "原型"
+      ]
+    },
+    {
+      "title": "开发与实现",
+      "description": "把设计稿变成真正能用的网页，同时在意速度、细节和后续的可维护性。",
+      "tags": [
+        "HTML & CSS",
+        "JavaScript",
+        "响应式"
+      ]
+    },
+    {
+      "title": "内容与表达",
+      "description": "把复杂的事情讲明白，无论是一段文案、一次分享，还是一篇文章。",
+      "tags": [
+        "写作",
+        "演示",
+        "内容策划"
+      ]
+    }
+  ],
+  "contactIntro": "如果有什么想交流的，欢迎写信给我，也可以到 B 站找我。",
+  "email": "2786478965@qq.com",
+  "socials": [
+    {
+      "label": "GitHub",
+      "handle": "superfcb",
+      "url": "https://github.com/superfcb"
+    },
+    {
+      "label": "B 站",
+      "handle": "小破仁1234",
+      "url": "https://search.bilibili.com/upuser?keyword=%E5%B0%8F%E7%A0%B4%E4%BB%811234"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: site
+    label: 个人资料
+    type: file
+    path: assets/data/site.json
+    operations: false
+    fields:
+      - name: siteTitle
+        label: 网站标题
+        type: string
+        required: true
+        description: "显示在浏览器标签页上的标题。"
+      - name: metaDescription
+        label: 页面描述
+        type: text
+        description: "用于搜索结果和分享摘要，建议控制在 80 字以内。"
+      - name: name
+        label: 姓名
+        type: string
+        required: true
+      - name: statusPrimary
+        label: 头像标签（中文）
+        type: string
+      - name: statusSecondary
+        label: 头像标签（英文）
+        type: string
+      - name: heroLede
+        label: 首屏简介
+        type: text
+      - name: portraitImage
+        label: 头像图片
+        type: image
+      - name: portraitAlt
+        label: 头像图片说明
+        type: string
+      - name: heroFacts
+        label: 首屏信息
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 标题
+            type: string
+          - name: value
+            label: 内容
+            type: string
+      - name: aboutLead
+        label: 关于我·第一段
+        type: text
+      - name: aboutText
+        label: 关于我·第二段
+        type: text
+      - name: aboutFacts
+        label: 关于我信息卡
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 标题
+            type: string
+          - name: value
+            label: 内容
+            type: string
+      - name: workIntro
+        label: 作品区说明
+        type: text
+      - name: skillsIntro
+        label: 能力区说明
+        type: text
+      - name: skills
+        label: 能力卡片
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 标题
+            type: string
+          - name: description
+            label: 简介
+            type: text
+          - name: tags
+            label: 标签
+            type: string
+            list: true
+      - name: contactIntro
+        label: 联系区说明
+        type: text
+      - name: email
+        label: 邮箱
+        type: string
+        description: "联系区显示的邮箱地址。"
+      - name: socials
+        label: 社交链接
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 平台名称
+            type: string
+          - name: handle
+            label: 账号名
+            type: string
+          - name: url
+            label: 链接地址
+            type: string
+  - name: projects
+    label: 作品
+    type: file
+    path: assets/data/projects.json
+    operations: false
+    fields:
+      - name: projects
+        label: 作品列表
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 作品名称
+            type: string
+            required: true
+          - name: category
+            label: 分类
+            type: select
+            required: true
+            options:
+              values:
+                - value: project
+                  label: 项目
+                - value: article
+                  label: 文章
+                - value: experiment
+                  label: 实验
+          - name: year
+            label: 年份
+            type: string
+          - name: description
+            label: 简介
+            type: text
+          - name: tags
+            label: 标签
+            type: string
+            list: true
+          - name: cover
+            label: 封面图片
+            type: image
+            required: true
+          - name: coverAlt
+            label: 封面图片说明
+            type: string
+          - name: link
+            label: 作品链接
+            type: string
+            description: "可选。填写完整网址，例如 https://github.com/..."
+
+settings:
+  content:
+    merge: true
