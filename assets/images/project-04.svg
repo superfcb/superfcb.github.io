@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <title>项目四封面：雾蓝色同心圆弧海报</title>
+  <rect width="800" height="500" fill="#9DB5DB"/>
+
+  <g fill="none" stroke="#171512" stroke-opacity="0.14" stroke-width="1">
+    <path d="M0 125H800M0 250H800M0 375H800M200 0V500M400 0V500M600 0V500"/>
+  </g>
+
+  <g fill="none">
+    <circle cx="734" cy="38" r="260" stroke="#F4EFE4" stroke-width="34"/>
+    <circle cx="734" cy="38" r="260" stroke="#171512" stroke-width="2"/>
+    <circle cx="734" cy="38" r="170" stroke="#F4EFE4" stroke-width="26"/>
+    <circle cx="734" cy="38" r="170" stroke="#171512" stroke-width="2"/>
+  </g>
+
+  <text x="38" y="436" font-family="Georgia, 'Times New Roman', serif" font-size="250" font-weight="700" letter-spacing="-10" fill="#171512">04</text>
+  <circle cx="480" cy="382" r="44" fill="#FF6438" stroke="#171512" stroke-width="3"/>
+
+  <g transform="translate(720 428)" fill="none" stroke="#171512" stroke-width="7" stroke-linecap="round">
+    <path d="M0 -22V22M-22 0H22M-15.6 -15.6L15.6 15.6M-15.6 15.6L15.6 -15.6"/>
+  </g>
+</svg>
