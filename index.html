@@ -36,8 +36,8 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261215-2">
+  <script src="assets/js/main.js?v=20261215-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -81,20 +81,10 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-topline reveal">
-            <p class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              你好，很高兴认识你
-            </p>
-
-            <div class="availability-tag">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>
-                <strong data-site="statusPrimary">在读本科生</strong>
-                <small data-site="statusSecondary">UNDERGRADUATE</small>
-              </span>
-            </div>
-          </div>
+          <p class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            你好，很高兴认识你
+          </p>
 
           <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 70ms">
             我是<span class="name-underline" data-site="name">陈慕恩</span>，<br>
@@ -114,8 +104,18 @@
             </a>
             <a class="btn btn-ghost" href="#contact">和我聊聊</a>
           </div>
+        </div>
 
-          <dl class="hero-facts reveal" style="--reveal-delay: 280ms" data-render="hero-facts">
+        <aside class="hero-aside reveal" style="--reveal-delay: 200ms" aria-label="个人状态与基本信息">
+          <div class="availability-tag">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              <strong data-site="statusPrimary">在读本科生</strong>
+              <small data-site="statusSecondary">UNDERGRADUATE</small>
+            </span>
+          </div>
+
+          <dl class="hero-facts" data-render="hero-facts">
             <div>
               <dt>方向</dt>
               <dd>计算机科学与技术</dd>
@@ -129,7 +129,7 @@
               <dd>2023 级本科</dd>
             </div>
           </dl>
-        </div>
+        </aside>
       </div>
     </section>
 
