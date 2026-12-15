@@ -257,13 +257,6 @@
     });
   });
 
-  /* ---------- 页脚年份 ---------- */
-
-  const year = document.querySelector('[data-year]');
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
-  }
-
   /* ---------- 用 JSON 内容更新页面 ---------- */
 
   const categoryLabels = {
