@@ -48,30 +48,30 @@
   "skillsIntro": "",
   "skills": [
     {
-      "title": "设计与体验",
-      "description": "把模糊的想法梳理成清晰的结构，再把结构变成好看、好用的界面。",
+      "title": "桌面应用开发",
+      "description": "能做桌面端的界面、交互和本地数据存取：做过 Java Swing + JDBC + MySQL 的数据库课程项目，也用 PyQt5 做过带动画和系统托盘的桌宠，并打包成 exe。",
       "tags": [
-        "界面设计",
-        "视觉表达",
-        "原型"
+        "Java Swing",
+        "PyQt5",
+        "MySQL"
       ]
     },
     {
-      "title": "开发与实现",
-      "description": "把设计稿变成真正能用的网页，同时在意速度、细节和后续的可维护性。",
+      "title": "嵌入式与硬件",
+      "description": "用 STM32F103 和 HAL 库做过温湿度监测与声光报警：DHT11 采集、I2C OLED 显示，再按四个温度等级联动 LED 和蜂鸣器。",
       "tags": [
-        "HTML & CSS",
-        "JavaScript",
-        "响应式"
+        "C",
+        "STM32",
+        "I2C"
       ]
     },
     {
-      "title": "内容与表达",
-      "description": "把复杂的事情讲明白，无论是一段文案、一次分享，还是一篇文章。",
+      "title": "计算机视觉与 AI",
+      "description": "用 PyTorch 做中文车牌识别桌面应用：YOLOv5 检测车牌，CRNN 识别字符与底色，支持图片、视频批处理和结果 CSV 导出。",
       "tags": [
-        "写作",
-        "演示",
-        "内容策划"
+        "PyTorch",
+        "YOLOv5",
+        "CRNN"
       ]
     }
   ],
