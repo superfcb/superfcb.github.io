@@ -15,17 +15,18 @@
       "link": "https://github.com/superfcb/gym_management"
     },
     {
-      "title": "文章标题二",
-      "category": "article",
+      "title": "温湿度监测与声光报警系统",
+      "category": "project",
       "year": "2026",
-      "description": "放一篇你满意的文章，或者用这张卡片链接到你的公众号、专栏和笔记。",
+      "description": "本项目是一个基于 STM32F103C8T6 微控制器和 STM32F1xx HAL 库的温湿度监测与声光报警系统。系统通过 DHT11 单总线传感器采集环境温湿度，使用硬件 I2C 驱动 0.96 英寸 SSD1306 OLED 并实时显示；温度以 28°C、29°C、30°C 为分界划分为四个等级，系统根据等级点亮绿、蓝、黄、红四级 LED，同时控制蜂鸣器按对应节奏间歇鸣叫。",
       "tags": [
-        "写作",
-        "思考"
+        "C",
+        "stm32",
+        "embedded"
       ],
-      "cover": "/assets/images/project-02.svg",
-      "coverAlt": "文章封面：芥末黄色背景上的引号与文字线条。",
-      "link": ""
+      "cover": "/assets/images/demo-levels.jpg",
+      "coverAlt": "",
+      "link": "https://github.com/superfcb/STM32F103-DHT11-OLED"
     },
     {
       "title": "实验名称三",
