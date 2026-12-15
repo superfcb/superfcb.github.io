@@ -29,17 +29,17 @@
       "link": "https://github.com/superfcb/STM32F103-DHT11-OLED"
     },
     {
-      "title": "实验名称三",
-      "category": "experiment",
+      "title": "桌宠",
+      "category": "project",
       "year": "2026",
-      "description": "适合放 Side Project、小工具或视觉实验，也适合展示那些还没定型但很好玩的想法。",
+      "description": "基于 PyQt5 的芙宁娜 Windows 桌面宠物（非官方同人）：支持待机/行走动画、拖动缩放、天气时钟、搜索框、语音播报与系统托盘，并提供单文件 exe。",
       "tags": [
-        "实验",
-        "前端"
+        "desktop-pet",
+        "pyqt5"
       ],
-      "cover": "/assets/images/project-03.svg",
-      "coverAlt": "实验封面：灰绿色背景上的圆形与星芒图形。",
-      "link": ""
+      "cover": "/assets/images/preview.png",
+      "coverAlt": "",
+      "link": "https://github.com/superfcb/Desk_pet"
     },
     {
       "title": "项目名称四",
