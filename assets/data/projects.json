@@ -4,14 +4,15 @@
       "title": "健身房管理系统",
       "category": "project",
       "year": "2025",
-      "description": "用一两句话说明：它是什么、解决了什么问题，以及你具体做了什么。",
+      "description": "健身房信息管理系统是一个基于 Java Swing + JDBC + MySQL 的桌面管理系统，是《数据库系统原理》设计项目。系统面向健身房管理员和普通会员，围绕会员、课程、器材、预约四类核心数据，提供会员管理、课程管理、器材维护、课程预约、运营概览等功能。",
       "tags": [
         "设计",
-        "开发"
+        "开发",
+        "JAVA"
       ],
-      "cover": "/assets/images/project-01.svg",
-      "coverAlt": "项目一封面：珊瑚色背景上的几何图形与编号 01。",
-      "link": ""
+      "cover": "/assets/images/gym.png",
+      "coverAlt": "",
+      "link": "https://github.com/superfcb/gym_management"
     },
     {
       "title": "文章标题二",
