@@ -355,19 +355,6 @@
       }
     }
 
-    if (typeof data.portraitImage === 'string' && data.portraitImage.trim()) {
-      const portrait = document.querySelector('.portrait img');
-      if (portrait) {
-        portrait.setAttribute('src', data.portraitImage.trim());
-      }
-    }
-
-    if (typeof data.portraitAlt === 'string') {
-      const portrait = document.querySelector('.portrait img');
-      if (portrait) {
-        portrait.setAttribute('alt', data.portraitAlt);
-      }
-    }
   };
 
   const appendTextWithBreaks = (container, text) => {

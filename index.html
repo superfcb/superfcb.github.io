@@ -77,14 +77,24 @@
   </header>
 
   <main id="main">
-    <!-- 首屏：姓名、个人介绍、头像 -->
+    <!-- 首屏：姓名、个人介绍 -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal">
-            <span class="status-dot" aria-hidden="true"></span>
-            你好，很高兴认识你
-          </p>
+          <div class="hero-topline reveal">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              你好，很高兴认识你
+            </p>
+
+            <div class="availability-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>
+                <strong data-site="statusPrimary">在读本科生</strong>
+                <small data-site="statusSecondary">UNDERGRADUATE</small>
+              </span>
+            </div>
+          </div>
 
           <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 70ms">
             我是<span class="name-underline" data-site="name">陈慕恩</span>，<br>
@@ -119,28 +129,6 @@
               <dd>2023 级本科</dd>
             </div>
           </dl>
-        </div>
-
-        <div class="hero-visual reveal" style="--reveal-delay: 180ms">
-          <figure class="portrait-wrap">
-            <div class="portrait">
-              <img src="assets/images/portrait.jpg" width="708" height="885" alt="陈慕恩的头像照片。">
-            </div>
-
-            <div class="availability-tag">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>
-                <strong data-site="statusPrimary">在读本科生</strong>
-                <small data-site="statusSecondary">UNDERGRADUATE</small>
-              </span>
-            </div>
-
-            <svg class="hero-spark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              <g stroke="currentColor" stroke-width="9" stroke-linecap="round">
-                <path d="M50 9v82M9 50h82M21 21l58 58M79 21 21 79"/>
-              </g>
-            </svg>
-          </figure>
         </div>
       </div>
     </section>

@@ -23,10 +23,10 @@ content:
         type: string
         required: true
       - name: statusPrimary
-        label: 头像标签（中文）
+        label: 状态标签（中文）
         type: string
       - name: statusSecondary
-        label: 头像标签（英文）
+        label: 状态标签（英文）
         type: string
       - name: heroLede
         label: 首屏简介
@@ -39,12 +39,6 @@ content:
         label: 首屏标题高亮词
         type: string
         description: "从上一行中挑一个词显示成橙色；留空则不高亮。"
-      - name: portraitImage
-        label: 头像图片
-        type: image
-      - name: portraitAlt
-        label: 头像图片说明
-        type: string
       - name: heroFacts
         label: 首屏信息
         type: object
