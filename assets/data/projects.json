@@ -53,6 +53,20 @@
       "cover": "/assets/images/screenshot.png",
       "coverAlt": "",
       "link": "https://github.com/superfcb/PlateRecognition"
+    },
+    {
+      "title": "人脸情绪识别",
+      "category": "project",
+      "year": "2026",
+      "description": "一个集模型推理、目标追踪和可视化界面于一体的人脸情绪识别项目。系统使用 YOLO11n-seg 定位画面中的人物区域，再通过基于 fer2013 微调的情绪检测模型在人物 ROI 中识别人脸及 8 种情绪，并使用 DeepSORT 在视频和摄像头场景中为每个人物分配稳定的追踪 ID。\n\n项目支持三种检测方式：\n\n图片检测：上传单张或多张图片，自动输出带框和情绪标签的结果图、情绪分布、检测人数和人员详情。\n\n视频检测：使用异步任务队列逐帧处理视频，页面显示帧级进度并支持取消，完成后生成标注视频和按人物统计的情绪分布。\n\n实时摄像头：浏览器通过 WebSocket 发送摄像头帧，后端实时返回标注画面、当前人数、情绪统计和检测历史。",
+      "tags": [
+        "yolo",
+        "人脸情绪识别",
+        "目标追踪",
+        "实时检测"
+      ],
+      "cover": "/assets/images/ui_home.png",
+      "link": "https://github.com/superfcb/Yolo-FaceEmotion-main"
     }
   ]
 }
