@@ -42,7 +42,7 @@
       "link": "https://github.com/superfcb/Desk_pet"
     },
     {
-      "title": "项目名称四",
+      "title": "中文车牌识别",
       "category": "project",
       "year": "2026",
       "description": "这是一个基于 PyTorch 的中文车牌识别桌面应用，运行于 Windows：它使用 YOLOv5 检测车牌，使用 CRNN 识别车牌字符和车牌底色，支持图片、视频、多车牌，以及新能源、警牌、双层等常见车牌；同时提供图形界面和批量命令行，可保存带标注的结果，并可导出 CSV。",
